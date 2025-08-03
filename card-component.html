@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reusable Card Component</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Fixed and improved Card component */
+        .card {
+            width: 100%;
+            max-width: 300px;
+            min-width: 250px;
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Fixed typo: was box-shdow */
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center; /* Changed to center for better visual balance */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 400px;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card__title {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 0 16px 0;
+            color: #333;
+        }
+
+        .card__price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 0 0 24px 0;
+        }
+
+        .card__price-period {
+            font-size: 14px;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .card__features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px 0;
+            flex-grow: 1;
+        }
+
+        .card__features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            position: relative;
+        }
+
+        .card__features li:last-child {
+            border-bottom: none;
+        }
+
+        .card__features li::before {
+            content: "✓";
+            color: #2ecc71;
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .card__button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer; /* Added missing cursor pointer */
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card__button:hover {
+            background: linear-gradient(135deg, #2980b9, #1f5b8c);
+            transform: translateY(-2px);
+        }
+
+        .card__button:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                max-width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Card variants */
+        .card--featured {
+            border: 3px solid #3498db;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card--featured::before {
+            content: "POPULAR";
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: #3498db;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="page-title">Pricing Plans</h1>
+    
+    <div class="container">
+        <!-- Basic Plan Card -->
+        <div class="card">
+            <div>
+                <h2 class="card__title">Basic Plan</h2> <!-- Fixed closing tag -->
+                <div class="card__price">
+                    $9.99
+                    <span class="card__price-period">/month</span>
+                </div>
+            </div>
+            
+            <ul class="card__features">
+                <li>1 GB Storage</li>
+                <li>Basic Support</li>
+                <li>All Core Features</li>
+                <li>Email Support</li>
+            </ul>
+            
+            <button class="card__button">Start Trial</button>
+        </div>
+
+        <!-- Pro Plan Card (Featured) -->
+        <div class="card card--featured">
+            <div>
+                <h2 class="card__title">Pro Plan</h2>
+                <div class="card__price">
+                    $19.99
+                    <span class="card__price-period">/month</span>
+                </div>
+            </div>
+            
+            <ul class="card__features">
+                <li>10 GB Storage</li>
+                <li>Priority Support</li>
+                <li>All Pro Features</li>
+                <li>Phone Support</li>
+                <li>Advanced Analytics</li>
+            </ul>
+            
+            <button class="card__button">Start Trial</button>
+        </div>
+
+        <!-- Enterprise Plan Card -->
+        <div class="card">
+            <div>
+                <h2 class="card__title">Enterprise</h2>
+                <div class="card__price">
+                    $49.99
+                    <span class="card__price-period">/month</span>
+                </div>
+            </div>
+            
+            <ul class="card__features">
+                <li>Unlimited Storage</li>
+                <li>24/7 Support</li>
+                <li>All Features</li>
+                <li>Dedicated Manager</li>
+                <li>Custom Integrations</li>
+                <li>SLA Guarantee</li>
+            </ul>
+            
+            <button class="card__button">Contact Sales</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for creating cards dynamically
+        class Card {
+            constructor(title, price, features, buttonText = 'Start Trial', isFeatured = false) {
+                this.title = title;
+                this.price = price;
+                this.features = features;
+                this.buttonText = buttonText;
+                this.isFeatured = isFeatured;
+            }
+
+            render() {
+                const featuredClass = this.isFeatured ? ' card--featured' : '';
+                const featuresHtml = this.features.map(feature => `<li>${feature}</li>`).join('');
+                
+                return `
+                    <div class="card${featuredClass}">
+                        <div>
+                            <h2 class="card__title">${this.title}</h2>
+                            <div class="card__price">
+                                ${this.price}
+                                <span class="card__price-period">/month</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="card__features">
+                            ${featuresHtml}
+                        </ul>
+                        
+                        <button class="card__button">${this.buttonText}</button>
+                    </div>
+                `;
+            }
+
+            static createCard(title, price, features, buttonText, isFeatured) {
+                return new Card(title, price, features, buttonText, isFeatured);
+            }
+        }
+
+        // Example usage of the Card class
+        function addDynamicCard() {
+            const container = document.querySelector('.container');
+            const newCard = Card.createCard(
+                'Starter Plan',
+                '$4.99',
+                ['500 MB Storage', 'Community Support', 'Basic Features'],
+                'Get Started',
+                false
+            );
+            
+            // Insert at the beginning
+            container.insertAdjacentHTML('afterbegin', newCard.render());
+        }
+
+        // Uncomment to add a dynamic card
+        // addDynamicCard();
+    </script>
+</body>
+</html>
